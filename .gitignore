@@ -1,0 +1,23 @@
+# Ignore dependency folders in any sub-directory
+**/node_modules/
+**/bower_components/
+
+# Ignore environment variables (Private Keys)
+**/.env
+**/.env.local
+
+# Ignore build and distribution folders
+**/dist/
+**/build/
+**/out/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# IDE specific files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
