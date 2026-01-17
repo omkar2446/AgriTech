@@ -1,0 +1,250 @@
+/* --- Global Resets --- */
+:root {
+  --primary-green: #27ae60;
+  --dark-green: #1a5d1a;
+  --text-gray: #444;
+  --light-bg: #f9f9f9;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Fix for tall characters in Hindi/Marathi */
+body {
+  line-height: 1.6; 
+  overflow-x: hidden;
+}
+
+.home-page {
+  background-color: var(--white);
+  width: 100%;
+}
+
+/* --- 1. Navbar (Locked to prevent shifting) --- */
+.nav-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  height: 80px; /* Fixed height prevents vertical shifting */
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-area {
+  flex: 0 0 200px; /* Fixed width for logo area */
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--dark-green);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  align-items: center;
+  justify-content: center;
+  flex: 1; /* Takes up all available middle space */
+}
+
+.nav-links li {
+  white-space: nowrap; /* Prevents text from jumping to two lines */
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: var(--text-gray);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-links li a:hover {
+  color: var(--primary-green);
+}
+
+/* Language Selector */
+.lang-dropdown {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1.5px solid var(--primary-green);
+  background: var(--light-bg);
+  color: var(--dark-green);
+  cursor: pointer;
+  font-weight: 600;
+  outline: none;
+}
+
+.nav-auth {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 250px; /* Fixed width for auth area */
+}
+
+.login-btn {
+  background-color: var(--primary-green);
+  color: var(--white);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hamburger-btn {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* --- 2. Hero Section --- */
+.hero-container {
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+              url('./assets/farmer-community.jpg'); /* Using your local asset */
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-banner h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem); /* Responsive font size */
+  margin-bottom: 1rem;
+}
+
+.explore-btn {
+  padding: 12px 35px;
+  background-color: var(--primary-green);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --- 3. Features Section (Alternating) --- */
+.features-container {
+  padding: 80px 10%;
+  background-color: var(--light-bg);
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  background: var(--white);
+  margin-bottom: 50px;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.feature-image-box {
+  flex: 0 0 45%; /* Image always takes exactly 45% width */
+  height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.feature-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-info {
+  flex: 1;
+}
+
+.feature-info h3 {
+  font-size: 1.8rem;
+  color: var(--dark-green);
+  margin-bottom: 1rem;
+}
+
+.feature-action-btn {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  background: white;
+  border: 2px solid var(--primary-green);
+  color: var(--primary-green);
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* --- Floating Components --- */
+.chatbot-bubble {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 65px;
+  height: 65px;
+  background: var(--primary-green);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  cursor: pointer;
+  z-index: 2000;
+}
+
+footer {
+  background: #111;
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+
+/* --- Mobile Logic --- */
+@media (max-width: 992px) {
+  .hamburger-btn { display: block; }
+  
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+  }
+
+  .nav-links.mobile-active { display: flex; }
+
+  .feature-card {
+    flex-direction: column !important; /* Stack regardless of 'reverse' prop */
+    padding: 20px;
+  }
+
+  .feature-image-box {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 250px;
+  }
+}

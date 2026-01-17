@@ -1,0 +1,171 @@
+/* Community.css */
+.community-container {
+  display: grid;
+  grid-template-columns: 250px 1fr 300px; /* Sidebar, Feed, Stats */
+  gap: 20px;
+  padding: 20px 5%;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Sidebar */
+.comm-sidebar {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.comm-sidebar h3 { color: #1a5d1a; margin-bottom: 15px; }
+.comm-sidebar ul { list-style: none; }
+.comm-sidebar li {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+.comm-sidebar li:hover { background: #e8f5e9; color: #27ae60; }
+
+/* Create Post Area */
+.create-post {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.post-input-wrapper {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #27ae60;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.create-post textarea {
+  width: 100%;
+  border: none;
+  background: #f0f2f5;
+  border-radius: 20px;
+  padding: 12px 20px;
+  resize: none;
+  outline: none;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: #65676b;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Post Feed */
+.post-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.post-user-info h4 { margin: 0; color: #1c1e21; }
+.post-user-info span { font-size: 12px; color: #65676b; }
+
+.post-content { margin-bottom: 15px; line-height: 1.5; }
+
+.post-media {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.post-stats {
+  display: flex;
+  gap: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+/* Right Stats Sidebar */
+.comm-stats {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+/* Mobile View */
+@media (max-width: 1024px) {
+  .comm-stats { display: none; }
+  .community-container { grid-template-columns: 200px 1fr; }
+}
+
+@media (max-width: 768px) {
+  .community-container { grid-template-columns: 1fr; }
+  .comm-sidebar { display: none; }
+}
+
+/* Animation for the "Expert Online" dot */
+.expert-status {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: #2ecc71;
+  border-radius: 50%;
+  margin-right: 5px;
+  box-shadow: 0 0 0 rgba(46, 204, 113, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+/* Post transition */
+.post-card {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.post-card:hover {
+  border: 1px solid #27ae60;
+  transform: scale(1.01);
+}
